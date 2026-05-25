@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import { useReducedMotion } from '../hooks/useReducedMotion'
 
 export default function CustomCursor() {
+  const isTouch = window.matchMedia('(pointer: coarse)').matches
+  const reduced = useReducedMotion()
+
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
   const [isHovering, setIsHovering] = useState(false)
+
+  if (isTouch || reduced) return null
 
   useEffect(() => {
     const updateMousePosition = (e) => {

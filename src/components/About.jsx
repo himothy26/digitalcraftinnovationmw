@@ -1,38 +1,33 @@
 import { motion } from 'framer-motion';
+import { Palette, Megaphone, Tag, Package } from 'lucide-react';
 
 const PILLARS = [
   {
-    emoji: '🎨',
+    icon: Palette,
     title: 'Design That Sells',
     desc: 'Every pixel is intentional. We create visuals that stop the scroll, communicate your value instantly, and make people want what you are offering.',
     color: '#f59e0b',
   },
   {
-    emoji: '📣',
+    icon: Megaphone,
     title: 'Marketing That Moves',
     desc: 'From social media campaigns to promotional flyers, we craft content that reaches the right people, builds trust, and drives action.',
     color: '#ef4444',
   },
   {
-    emoji: '🏷️',
+    icon: Tag,
     title: 'Branding That Sticks',
     desc: 'A strong brand is your most valuable asset. We build identities that are consistent, memorable, and built to grow with your business.',
     color: '#6366f1',
   },
   {
-    emoji: '📦',
+    icon: Package,
     title: 'Products That Pop',
     desc: 'Whether it is a menu, a catalogue, or merchandise, we present your products in a way that makes customers reach for their wallets.',
     color: '#10b981',
   },
 ]
 
-const STATS = [
-  { value: '50+', label: 'Projects Delivered' },
-  { value: '30+', label: 'Happy Clients' },
-  { value: '5',   label: 'Core Services' },
-  { value: '2024', label: 'Founded' },
-]
 
 export default function About() {
   return (
@@ -70,14 +65,15 @@ export default function About() {
           </p>
         </motion.div>
 
-        {/* 4 pillars grid */}
-        <div style={{
+        {/* 4 pillars grid */}        <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
           gap: 'clamp(1.25rem, 3vw, 2rem)',
           marginBottom: 'clamp(3rem, 6vw, 5rem)',
         }}>
-          {PILLARS.map((p, i) => (
+          {PILLARS.map((p, i) => {
+            const Icon = p.icon
+            return (
             <motion.div
               key={p.title}
               initial={{ opacity: 0, y: 32 }}
@@ -91,15 +87,17 @@ export default function About() {
                 border: '1px solid var(--border)',
                 background: 'var(--bg-card)',
                 cursor: 'default',
+                boxShadow: 'var(--shadow-card)',
+                transition: 'box-shadow 0.25s ease, transform 0.25s ease',
               }}
             >
               <div style={{
-                fontSize: '2rem', marginBottom: '1rem',
                 width: '56px', height: '56px', borderRadius: '16px',
                 background: `${p.color}18`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '1rem',
               }}>
-                {p.emoji}
+                <Icon size={26} style={{ color: p.color }} />
               </div>
               <h3 style={{
                 fontSize: '1.1rem', fontWeight: 800,
@@ -119,47 +117,9 @@ export default function About() {
                 background: p.color, marginTop: '1.25rem',
               }} />
             </motion.div>
-          ))}
+            )
+          })}
         </div>
-
-        {/* Stats bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-            gap: '1px',
-            borderRadius: '20px',
-            overflow: 'hidden',
-            border: '1px solid var(--border)',
-          }}
-        >
-          {STATS.map((s, i) => (
-            <div key={s.label} style={{
-              padding: 'clamp(1.5rem, 3vw, 2rem)',
-              background: 'var(--bg-card)',
-              textAlign: 'center',
-              borderRight: i < STATS.length - 1 ? '1px solid var(--border)' : 'none',
-            }}>
-              <div style={{
-                fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 900,
-                color: 'var(--accent)', letterSpacing: '-0.03em', lineHeight: 1,
-                marginBottom: '0.4rem',
-              }}>
-                {s.value}
-              </div>
-              <div style={{
-                fontSize: '0.8rem', color: 'var(--text-muted)',
-                fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase',
-              }}>
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
 
       </div>
     </section>

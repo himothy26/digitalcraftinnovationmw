@@ -1,14 +1,13 @@
 import ContactForm from './ContactForm'
 import { motion } from 'framer-motion'
-import { useTheme } from '../contexts/ThemeContext'
 import { Mail, Phone, MapPin } from 'lucide-react'
 
-const GMAIL = 'https://mail.google.com/mail/?view=cm&to=digitalcraftinnovation@gmail.com&su=Project%20Inquiry'
+const GMAIL = 'https://mail.google.com/mail/?view=cm&to=info@digitalcraftmw.com&su=Project%20Inquiry'
 
 const contacts = [
-  { label: 'Email',    value: 'digitalcraftinnovation@gmail.com', href: GMAIL,                  icon: Mail,    color: '#ea4335' },
-  { label: 'Phone',   value: '+265 997 155 999',                  href: 'tel:+265997155999',    icon: Phone,   color: '#34a853' },
-  { label: 'Location',value: 'Blantyre, Malawi',                  href: null,                   icon: MapPin,  color: '#6366f1' },
+  { label: 'Email',    value: 'info@digitalcraftmw.com', href: GMAIL,               icon: Mail,    color: '#ea4335' },
+  { label: 'Phone',   value: '+265 997 155 999',          href: 'tel:+265997155999', icon: Phone,   color: '#34a853' },
+  { label: 'Location', value: 'Blantyre, Malawi',         href: null,                icon: MapPin,  color: '#6366f1' },
 ]
 
 const fadeUp = (delay = 0) => ({
@@ -19,8 +18,6 @@ const fadeUp = (delay = 0) => ({
 })
 
 export default function Contact() {
-  const { theme } = useTheme()
-
   return (
     <section
       id="contact"
@@ -92,7 +89,10 @@ export default function Contact() {
                   <Icon size={20} style={{ color }} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600, marginBottom: '0.2rem', letterSpacing: '0.04em' }}>
+                  <div style={{
+                    fontSize: '0.75rem', color: 'var(--text-muted)',
+                    fontWeight: 600, marginBottom: '0.2rem', letterSpacing: '0.04em',
+                  }}>
                     {label}
                   </div>
                   <div style={{ fontSize: '0.92rem', color: 'var(--text-primary)', fontWeight: 600 }}>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import SectionWrapper from './SectionWrapper'
 import ScrollReveal from './ScrollReveal'
-import { useLanguage } from '../contexts/LanguageContext'
+import useAppStore from '../store/useAppStore'
 import { translations } from '../translations'
 import ImageModal from './ImageModal'
 
@@ -20,15 +20,15 @@ function getGradient(id) {
 }
 
 const projects = [
-  { id:1,  title:'Bridal Shower Invitation',          subtitle:'Event Stationery Design',       shortText:'Custom invitation design with a pink, nude and white theme.',       category:'design',    image:'/portfolio/bridal-shower.jpg' },
-  { id:2,  title:"Martyr's Day Social Post",           subtitle:'Digital Craft Innovations',      shortText:'Respectful tribute with bold typography and clean layout.',          category:'design',    image:'/portfolio/dc-martyrs-day.jpg' },
-  { id:3,  title:'Monday Motivation Branding',        subtitle:'Social Media Graphics',          shortText:'Weekly quote graphics building a consistent brand voice.',           category:'branding',  image:'/portfolio/dc-monday-add.jpg' },
-  { id:4,  title:'YvesPro Consult Audit Flyer',       subtitle:'Business Automation',            shortText:'Procurement and supply chain audit flyer for YvesPro Consult.',      category:'design',    image:'/portfolio/yvespro-audit.jpg' },
-  { id:5,  title:'Infinity Electronics Product Ad',   subtitle:'Product Development',            shortText:'Samsung Ultra promotion with bold pricing and product highlights.',   category:'marketing', image:'/portfolio/infinity-electronics.jpg' },
-  { id:6,  title:'Infinity Glasses Campaign',         subtitle:'Infinity Eyewear',               shortText:'Stylish eyewear promotional campaign with clean product photography and modern typography.', category:'marketing', image:'/portfolio/infinity-glasses.jpg' },
-  { id:7,  title:'Cupcake Menu Sensational Bites',    subtitle:'Product Marketing',              shortText:'Menu design for cupcakes, bento cakes and sheet cakes.',              category:'marketing', image:'/portfolio/sensational-bites.jpg' },
-  { id:8,  title:'Perspective Black Malawi Merch',    subtitle:'Brand Identity',                 shortText:'Streetwear brand identity and merchandise for Perspective Malawi.',   category:'branding',  image:'/portfolio/perspective-brand.jpg' },
-  { id:9,  title:'Provider Inc. Partnership',         subtitle:'Announcement Graphic',           shortText:'Official partnership announcement graphic with clean corporate design.', category:'branding', image:'/portfolio/provider-partner.jpg' },
+  { id:1,  title:'Bridal Shower Invitation',          subtitle:'Event Stationery Design',       shortText:'Custom invitation design with a pink, nude and white theme.',       category:'design',    image:'/portfolio/bridal-shower.webp' },
+  { id:2,  title:"Martyr's Day Social Post",           subtitle:'Digital Craft Innovations',      shortText:'Respectful tribute with bold typography and clean layout.',          category:'design',    image:'/portfolio/dc-martyrs-day.webp' },
+  { id:3,  title:'Monday Motivation Branding',        subtitle:'Social Media Graphics',          shortText:'Weekly quote graphics building a consistent brand voice.',           category:'branding',  image:'/portfolio/dc-monday-add.webp' },
+  { id:4,  title:'YvesPro Consult Audit Flyer',       subtitle:'Business Automation',            shortText:'Procurement and supply chain audit flyer for YvesPro Consult.',      category:'design',    image:'/portfolio/yvespro-audit.webp' },
+  { id:5,  title:'Infinity Electronics Product Ad',   subtitle:'Product Development',            shortText:'Samsung Ultra promotion with bold pricing and product highlights.',   category:'marketing', image:'/portfolio/infinity-electronics.webp' },
+  { id:6,  title:'Infinity Glasses Campaign',         subtitle:'Infinity Eyewear',               shortText:'Stylish eyewear promotional campaign with clean product photography and modern typography.', category:'marketing', image:'/portfolio/infinity-glasses.webp' },
+  { id:7,  title:'Cupcake Menu Sensational Bites',    subtitle:'Product Marketing',              shortText:'Menu design for cupcakes, bento cakes and sheet cakes.',              category:'marketing', image:'/portfolio/sensational-bites.webp' },
+  { id:8,  title:'Perspective Black Malawi Merch',    subtitle:'Brand Identity',                 shortText:'Streetwear brand identity and merchandise for Perspective Malawi.',   category:'branding',  image:'/portfolio/perspective-brand.webp' },
+  { id:9,  title:'Provider Inc. Partnership',         subtitle:'Announcement Graphic',           shortText:'Official partnership announcement graphic with clean corporate design.', category:'branding', image:'/portfolio/provider-partner.webp' },
 ]
 
 const categories = [
@@ -133,7 +133,7 @@ function PortfolioCard({ project, index, onClick }) {
 }
 
 export default function Portfolio() {
-  const { language } = useLanguage()
+  const { language } = useAppStore()
   const t = translations[language].projects || {
     label: 'PORTFOLIO',
     title: 'Our Work',

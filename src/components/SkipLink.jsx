@@ -1,12 +1,7 @@
-import { motion } from 'framer-motion'
-
 export default function SkipLink() {
   return (
-    <motion.a
+    <a
       href="#main-content"
-      initial={{ y: -100 }}
-      whileFocus={{ y: 0 }}
-      transition={{ duration: 0.2 }}
       style={{
         position: 'fixed',
         top: '1rem',
@@ -19,18 +14,13 @@ export default function SkipLink() {
         fontSize: '0.9rem',
         fontWeight: 600,
         textDecoration: 'none',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-        transform: 'translateY(-100px)',
-        transition: 'transform 0.2s ease'
+        transform: 'translateY(-120%)',
+        transition: 'transform 0.2s ease',
       }}
-      onFocus={(e) => {
-        e.target.style.transform = 'translateY(0)'
-      }}
-      onBlur={(e) => {
-        e.target.style.transform = 'translateY(-100px)'
-      }}
+      onFocus={e => { e.currentTarget.style.transform = 'translateY(0)' }}
+      onBlur={e => { e.currentTarget.style.transform = 'translateY(-120%)' }}
     >
       Skip to main content
-    </motion.a>
+    </a>
   )
 }

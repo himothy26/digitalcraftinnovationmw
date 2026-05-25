@@ -10,8 +10,8 @@ const themes = [
 ]
 
 const languages = [
-  { key: 'en', label: 'English', flag: '🇺🇸' },
-  { key: 'ny', label: 'Chichewa', flag: '🇲🇼' }
+  { key: 'en', label: 'EN' },
+  { key: 'ny', label: 'NY' }
 ]
 
 const accentColors = [
@@ -81,48 +81,17 @@ export default function ThemeSwitcherEnhanced() {
   }
 
   const CurrentIcon = getCurrentIcon()
-  const currentLanguageFlag = languages.find(l => l.key === language)?.flag || '🇺🇸'
+  const currentLanguageLabel = languages.find(l => l.key === language)?.label || 'EN'
 
   return (
     <>
-      {/* Mobile-optimized floating buttons */}
+      {/* Theme Settings Button only */}
       <div style={{
         position: 'fixed',
         bottom: '2rem',
         right: '1rem',
         zIndex: 100,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.75rem'
       }}>
-        {/* Language Switcher Button */}
-        <motion.button
-          onClick={() => handleLanguageChange(language === 'en' ? 'ny' : 'en')}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          style={{
-            width: '48px',
-            height: '48px',
-            borderRadius: '50%',
-            border: '1px solid var(--border)',
-            background: 'var(--bg-card)',
-            backdropFilter: 'blur(10px)',
-            color: 'var(--text-primary)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-            transition: 'all 0.3s ease',
-            fontSize: '1.2rem'
-          }}
-          aria-label={`Switch to ${language === 'en' ? 'Chichewa' : 'English'}`}
-          title={`Switch to ${language === 'en' ? 'Chichewa' : 'English'}`}
-        >
-          {currentLanguageFlag}
-        </motion.button>
-
-        {/* Theme Settings Button */}
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
           whileHover={{ scale: 1.05 }}
@@ -246,8 +215,7 @@ export default function ThemeSwitcherEnhanced() {
                           transition: 'all 0.2s ease'
                         }}
                       >
-                        <span style={{ fontSize: '1rem' }}>{lang.flag}</span>
-                        {lang.label}
+                        <span style={{ fontSize: '0.85rem', fontWeight: 700 }}>{lang.label}</span>
                       </motion.button>
                     )
                   })}

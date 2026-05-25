@@ -1,6 +1,5 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { ThemeProvider } from './contexts/ThemeContext'
-import { LanguageProvider } from './contexts/LanguageContext'
 import ErrorBoundary from './components/ErrorBoundary'
 import BackgroundLayer from './components/BackgroundLayer'
 import Navbar from './components/Navbar'
@@ -9,35 +8,45 @@ import SkipLink from './components/SkipLink'
 import CustomCursor from './components/CustomCursor'
 import ThemeSwitcherEnhanced from './components/ThemeSwitcherEnhanced'
 import FloatingIcons from './components/FloatingIcons'
-import HeroPage from './pages/HeroPage'
-import ServicesPage from './pages/ServicesPage'
-import ContactPage from './pages/ContactPage'
-import NotFound from './pages/NotFound'
+import WhatsAppButton from './components/WhatsAppButton'
+import LoadingSpinner from './components/LoadingSpinner'
+import PerformanceDashboard from './components/PerformanceDashboard'
+
+const HomePage      = lazy(() => import('./pages/HomePage'))
+const AboutPage     = lazy(() => import('./pages/AboutPage'))
+const ServicesPage  = lazy(() => import('./pages/ServicesPage'))
+const PortfolioPage = lazy(() => import('./pages/PortfolioPage'))
+const PricingPage   = lazy(() => import('./pages/PricingPage'))
+const ContactPage   = lazy(() => import('./pages/ContactPage'))
+const NotFound      = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider>
-        <LanguageProvider>
-          <BrowserRouter>
-            <SkipLink />
-            <CustomCursor />
-            <ThemeSwitcherEnhanced />
-            <FloatingIcons />
-            <BackgroundLayer />
-            <Navbar />
-            <main id="main-content">
-              <Routes>
-                <Route path="/" element={<HeroPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </main>
-            <Footer />
-          </BrowserRouter>
-        </LanguageProvider>
-      </ThemeProvider>
+      <BrowserRouter>
+        <SkipLink />
+        <CustomCursor />
+        <ThemeSwitcherEnhanced />
+        <FloatingIcons />
+        <WhatsAppButton />
+        <BackgroundLayer />
+        <Navbar />
+        <main id="main-content">
+          <Suspense fallback={<LoadingSpinner />}>
+            <Routes>
+              <Route path="/"          element={<HomePage />}      />
+              <Route path="/about"     element={<AboutPage />}     />
+              <Route path="/services"  element={<ServicesPage />}  />
+              <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/pricing"   element={<PricingPage />}   />
+              <Route path="/contact"   element={<ContactPage />}   />
+              <Route path="*"          element={<NotFound />}      />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
+        {import.meta.env.DEV && <PerformanceDashboard />}
+      </BrowserRouter>
     </ErrorBoundary>
   )
 }

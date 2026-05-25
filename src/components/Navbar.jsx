@@ -1,37 +1,37 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
 const MotionLink = motion.create(Link)
+
+const NAV_LINKS = [
+  { label: 'Home',      to: '/'          },
+  { label: 'About',     to: '/about'     },
+  { label: 'Services',  to: '/services'  },
+  { label: 'Portfolio', to: '/portfolio' },
+  { label: 'Pricing',   to: '/pricing'   },
+  { label: 'Contact',   to: '/contact'   },
+]
 
 export default function Navbar() {
   const [hidden, setHidden]     = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const lastY      = useRef(0)
-  const hideTimer  = useRef(null)   // 8-second delay before hiding
-
-  const links = [
-    { key: '',         label: 'Home' },
-    { key: 'services', label: 'Services' },
-    { key: 'contact',  label: 'Contact' },
-  ]
+  const hideTimer  = useRef(null)
+  const location   = useLocation()
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY
       setScrolled(y > 20)
-
       if (y <= 80) {
-        // Near top — always show, cancel any pending hide
         clearTimeout(hideTimer.current)
         setHidden(false)
       } else if (y > lastY.current) {
-        // Scrolling DOWN — start 8-second timer before hiding
         clearTimeout(hideTimer.current)
         hideTimer.current = setTimeout(() => setHidden(true), 8000)
       } else {
-        // Scrolling UP — show immediately, cancel pending hide
         clearTimeout(hideTimer.current)
         setHidden(false)
       }
@@ -48,9 +48,18 @@ export default function Navbar() {
     document.body.style.overflow = menuOpen ? 'hidden' : 'unset'
   }, [menuOpen])
 
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [location.pathname])
+
+  const isActive = (to) => {
+    if (to === '/') return location.pathname === '/'
+    return location.pathname.startsWith(to)
+  }
+
   return (
     <>
-      {/* Nav wrapper — always visible on load, hides on scroll-down */}
       <div style={{
         position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100,
         transform: hidden ? 'translateY(-100%)' : 'translateY(0)',
@@ -75,32 +84,35 @@ export default function Navbar() {
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="mobile-menu-btn"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               style={{
                 display: 'none', background: 'none', border: 'none',
                 color: '#fff', padding: '0.5rem', fontSize: '1.3rem', cursor: 'pointer',
               }}
             >
-              {menuOpen ? '✕' : '☰'}
+              {menuOpen ? 'x' : '='}
             </button>
 
             {/* Desktop nav links */}
-            <div style={{ display: 'none', gap: '2.5rem', alignItems: 'center' }} className="nav-desktop">
-              {links.map((l, i) => (
+            <div style={{ display: 'none', gap: '2rem', alignItems: 'center' }} className="nav-desktop">
+              {NAV_LINKS.map((l, i) => (
                 <motion.div
-                  key={l.key}
+                  key={l.to}
                   initial={{ opacity: 0, y: -16 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
+                  transition={{ duration: 0.4, delay: 0.1 + i * 0.07 }}
                 >
                   <Link
-                    to={`/${l.key}`}
+                    to={l.to}
                     style={{
-                      fontSize: '0.9rem', color: '#fff', fontWeight: 500,
+                      fontSize: '0.88rem', color: '#fff', fontWeight: isActive(l.to) ? 700 : 500,
                       textDecoration: 'none', letterSpacing: '0.02em',
-                      transition: 'opacity 0.2s ease',
+                      paddingBottom: '3px',
+                      borderBottom: isActive(l.to) ? '2px solid var(--accent)' : '2px solid transparent',
+                      transition: 'border-color 0.2s ease, opacity 0.2s ease',
                     }}
-                    onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-                    onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+                    onMouseEnter={e => { if (!isActive(l.to)) e.currentTarget.style.opacity = '0.65' }}
+                    onMouseLeave={e => { e.currentTarget.style.opacity = '1' }}
                   >
                     {l.label}
                   </Link>
@@ -108,7 +120,7 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* Logo — right on desktop, centre on mobile */}
+            {/* Logo */}
             <MotionLink
               to="/"
               className="logo"
@@ -119,12 +131,12 @@ export default function Navbar() {
               style={{
                 display: 'flex', alignItems: 'center',
                 textDecoration: 'none', marginLeft: 'auto',
-                marginTop: '8px',   /* ~0.5cm nudge down */
+                marginTop: '8px',
               }}
             >
               <img
                 src="/dc-logo.png"
-                alt="Digital Craft Innovations"
+                alt="DigitalCraft Innovations MW"
                 style={{ height: '72px', width: 'auto', objectFit: 'contain', filter: 'brightness(0) invert(1)' }}
                 onError={e => {
                   e.currentTarget.style.display = 'none'
@@ -150,24 +162,23 @@ export default function Navbar() {
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
         style={{
           position: 'fixed', top: '64px', left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.92)', backdropFilter: 'blur(20px)',
+          background: 'rgba(0,0,0,0.95)', backdropFilter: 'blur(20px)',
           zIndex: 99, padding: '2rem', overflowY: 'auto',
         }}
         className="mobile-menu"
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          {links.map((l) => (
+          {NAV_LINKS.map((l) => (
             <Link
-              key={l.key}
-              to={`/${l.key}`}
+              key={l.to}
+              to={l.to}
               onClick={() => setMenuOpen(false)}
               style={{
-                fontSize: '1.5rem', color: '#fff', fontWeight: 600,
+                fontSize: '1.5rem', color: isActive(l.to) ? 'var(--accent)' : '#fff',
+                fontWeight: isActive(l.to) ? 700 : 600,
                 padding: '0.5rem 0', borderBottom: '1px solid rgba(255,255,255,0.12)',
                 textDecoration: 'none', display: 'block', transition: 'opacity 0.2s ease',
               }}
-              onMouseEnter={e => e.currentTarget.style.opacity = '0.6'}
-              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
             >
               {l.label}
             </Link>

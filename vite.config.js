@@ -10,7 +10,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
-        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5MB
+        maximumFileSizeToCacheInBytes: 2 * 1024 * 1024, // 2MB
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -37,10 +37,10 @@ export default defineConfig({
         ]
       },
       manifest: {
-        name: 'Mphatso Gama - ICT Professional & Full-Stack Developer',
-        short_name: 'MG Portfolio',
-        description: 'Portfolio of Mphatso Gama, ICT Professional and Full-Stack Developer from Malawi',
-        theme_color: '#6366f1',
+        name: 'DigitalCraft Innovations MW',
+        short_name: 'DigitalCraft',
+        description: 'Full-service creative agency in Blantyre, Malawi — web, brand, design & marketing.',
+        theme_color: '#00b4cc',
         background_color: '#0a0a0a',
         display: 'standalone',
         orientation: 'portrait',
@@ -48,10 +48,16 @@ export default defineConfig({
         start_url: '/',
         icons: [
           {
+            src: '/dc-logo.png',
+            sizes: '192x192',
+            type: 'image/png',
+            purpose: 'any maskable'
+          },
+          {
             src: '/favicon.svg',
             sizes: 'any',
             type: 'image/svg+xml',
-            purpose: 'any maskable'
+            purpose: 'any'
           }
         ]
       }

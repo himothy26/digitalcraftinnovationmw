@@ -47,10 +47,11 @@ class ErrorBoundary extends Component {
             transition={{ delay: 0.2 }}
             style={{
               fontSize: '4rem',
-              marginBottom: '1rem'
+              marginBottom: '1rem',
+              color: 'var(--accent)',
             }}
           >
-            😵
+            !
           </motion.div>
           
           <h2 style={{
