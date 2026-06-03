@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import useAppStore from '../store/useAppStore';
@@ -20,19 +19,18 @@ export default function Hero() {
         overflow: 'hidden',
       }}
     >
-      {/* Video background */}
-      <video
-        autoPlay muted loop playsInline
-        preload="none"
+      {/* Image background */}
+      <div
         aria-hidden="true"
         style={{
           position: 'absolute', inset: 0,
-          width: '100%', height: '100%',
-          objectFit: 'cover', zIndex: 0,
+          backgroundImage: "url('/hero-bg.jpg'), url('/bg.jpg')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          zIndex: 0,
         }}
-      >
-        <source src="/videos/13139071_3372_1440_30fps.mp4" type="video/mp4" />
-      </video>
+      />
 
       {/* Dark overlay */}
       <div style={{
@@ -72,7 +70,7 @@ export default function Hero() {
             margin: '0 auto 2.5rem',
           }}
         >
-          Brand identity, digital marketing, and web solutions for ambitious African businesses.
+          Brand identity, digital marketing, and web solutions for businesses across Malawi  built to compete beyond it.
         </motion.p>
 
         <motion.div

@@ -18,29 +18,27 @@ export default function AboutStory() {
             textTransform: 'uppercase', fontWeight: 700,
             display: 'block', marginBottom: '1.25rem',
           }}>
-            Our Story
+
           </span>
           <h1 style={{
             fontSize: 'clamp(2.2rem, 6vw, 4rem)', fontWeight: 900,
             letterSpacing: '-0.04em', color: 'var(--text-primary)',
             lineHeight: 1.05, marginBottom: '1.5rem',
           }}>
-            Built in Blantyre. Designed for the world.
+      
           </h1>
           <p style={{
             fontSize: 'clamp(1rem, 2vw, 1.2rem)',
             color: 'var(--text-secondary)', lineHeight: 1.75,
             maxWidth: '680px', margin: '0 auto 2rem',
           }}>
-            DigitalCraft Innovations MW is a full-service creative agency helping
-            Malawian and African businesses build brands that compete globally.
+           
           </p>
           <p style={{
             fontSize: '1rem', color: 'var(--text-muted)',
             lineHeight: 1.7, maxWidth: '600px', margin: '0 auto',
           }}>
-            Founded in 2024 and based in Blantyre, we combine design, digital marketing,
-            and business automation to deliver end-to-end solutions that drive real growth.
+      
           </p>
         </motion.div>
       </div>

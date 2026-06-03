@@ -1,23 +1,42 @@
 import { motion } from 'framer-motion'
 
-export default function LoadingSpinner({ size = 40, color = 'var(--accent)' }) {
+export default function LoadingSpinner() {
   return (
-    <motion.div
+    <div
       style={{
-        width: size,
-        height: size,
-        border: `3px solid transparent`,
-        borderTop: `3px solid ${color}`,
-        borderRadius: '50%',
-        display: 'inline-block'
+        position: 'fixed',
+        inset: 0,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: 'var(--bg)',
+        zIndex: 9000,
       }}
-      animate={{ rotate: 360 }}
-      transition={{
-        duration: 1,
-        repeat: Infinity,
-        ease: 'linear'
-      }}
-    />
+      aria-label="Loading"
+      role="status"
+    >
+      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        {[0, 1, 2].map((i) => (
+          <motion.span
+            key={i}
+            style={{
+              width: '10px',
+              height: '10px',
+              borderRadius: '50%',
+              background: 'var(--accent)',
+              display: 'block',
+            }}
+            animate={{ y: [0, -12, 0] }}
+            transition={{
+              duration: 0.6,
+              repeat: Infinity,
+              ease: 'easeInOut',
+              delay: i * 0.15,
+            }}
+          />
+        ))}
+      </div>
+    </div>
   )
 }
 

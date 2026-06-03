@@ -65,35 +65,51 @@ function PortfolioCard({ project, index, onClick }) {
       }}
     >
       {/* Image area */}
-      <div style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden' }}>
-        {imgError ? (
+      <div
+        style={{
+          aspectRatio: '16/10',
+          overflow: 'hidden',
+          position: 'relative',
+          background: imgError ? getGradient(project.id) : '#111',
+        }}
+      >
+        {!imgError && (
+          <picture>
+            <source
+              srcSet={project.image.replace(/\.(jpg|jpeg)$/i, '.webp')}
+              type="image/webp"
+            />
+            <img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+              decoding="async"
+              onError={() => setImgError(true)}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+                transform: hovered ? 'scale(1.08)' : 'scale(1)',
+                transition: 'transform 0.5s ease',
+              }}
+            />
+          </picture>
+        )}
+        {imgError && (
           <div style={{
-            position: 'absolute', inset: 0, background: gradient,
+            position: 'absolute', inset: 0,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
+            background: getGradient(project.id),
           }}>
             <span style={{
-              color: '#fff', fontWeight: 700, fontSize: 'clamp(0.9rem, 2vw, 1.1rem)',
-              textAlign: 'center', padding: '0 1rem', textShadow: '0 1px 4px rgba(0,0,0,0.4)',
+              color: '#fff', fontWeight: 700,
+              fontSize: 'clamp(0.85rem, 2vw, 1rem)',
+              textAlign: 'center', padding: '0 1rem',
             }}>
               {project.title}
             </span>
           </div>
-        ) : (
-          <>
-            <motion.div
-              animate={{ scale: hovered ? 1.08 : 1 }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
-              style={{
-                position: 'absolute', inset: 0,
-                backgroundImage: `url(${project.image})`,
-                backgroundSize: 'cover',
-                backgroundPosition: 'center',
-              }}
-            />
-            <img src={project.image} alt="" aria-hidden="true"
-              onError={() => setImgError(true)} style={{ display: 'none' }}
-              loading="lazy" decoding="async" />
-          </>
         )}
 
         {/* Subtle bottom gradient for text legibility */}

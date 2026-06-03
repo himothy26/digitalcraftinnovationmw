@@ -102,8 +102,9 @@ body {
   width: 100%;
   max-width: 100vw;
   position: relative;
-  cursor: none;
+  cursor: auto;
   transition: background var(--transition-base), color var(--transition-base);
+
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   min-height: 100vh;
 }
@@ -147,8 +148,9 @@ a:focus-visible {
 
 /* Button improvements */
 button { 
-  cursor: none;
+  cursor: auto;
   font-family: inherit;
+
   transition: all var(--transition-base);
   letter-spacing: 0.01em;
 }

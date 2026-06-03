@@ -39,23 +39,23 @@ export const translations = {
       list: [
         {
           name: 'Digital Marketing',
-          desc: 'Your brand deserves to be seen. We create scroll-stopping social media graphics, weekly quote posts, campaign flyers, and SEO-optimised content that builds a loyal audience and drives real engagement. Whether you are launching a product or growing your online presence, we craft a consistent digital voice that turns followers into customers.',
-        },
-        {
-          name: 'Business Automation',
-          desc: 'Stop doing manually what a system can do for you. We design procurement audit tools, set up cloud-based workflows, and provide ICT consulting that transforms your operations from end to end. From reducing paperwork to automating approvals and reporting, we help your business run faster, smarter, and with fewer errors, freeing your team to focus on what matters most.',
-        },
-        {
-          name: 'Product Development',
-          desc: 'Great products deserve great presentation. We design professional product catalogues, pricing flyers, menu layouts, and merchandise branding that make your offerings impossible to ignore. Whether you are a food business, retailer, or startup, we translate your product into a visual story that sells, both in print and online.',
+          desc: 'We create scroll-stopping social media graphics, weekly post packages, campaign flyers, and SEO-optimised content that builds a loyal audience and drives real engagement. From product launches to brand awareness, we craft a consistent digital voice that turns followers into customers.',
         },
         {
           name: 'Brand Identity',
-          desc: 'Your brand is more than a logo. It is the first impression you make on every customer. We craft complete brand identities including logos, colour palettes, typography systems, and brand guidelines that ensure you look professional and consistent everywhere. From partnership announcements to full rebrands, we build identities that people remember and trust.',
+          desc: 'Your brand is more than a logo — it is the first impression you make on every customer. We craft complete brand identities including logos, colour palettes, typography systems, and brand guidelines that ensure you look professional and consistent everywhere you show up.',
+        },
+        {
+          name: 'Business Automation',
+          desc: 'Stop doing manually what a system can do for you. We design procurement audit tools, set up cloud-based workflows, and provide ICT consulting that transforms your operations end to end. Reduce paperwork, automate approvals, and free your team to focus on what matters most.',
+        },
+        {
+          name: 'Product Development',
+          desc: 'Great products deserve great presentation. We design professional product catalogues, pricing flyers, menu layouts, and merchandise branding that make your offerings impossible to ignore. Whether you are a food business, retailer, or startup, we translate your product into a visual story that sells.',
         },
         {
           name: 'Print & Digital Design',
-          desc: 'From wedding invitations to corporate event posters, we design print and digital materials that leave a lasting impression. Our work spans event stationery, promotional flyers, social media templates, and branded posters, all crafted with attention to detail, colour harmony, and your audience in mind. If it needs to look good, we make it look great.',
+          desc: 'From wedding invitations to corporate event posters, we design print and digital materials that leave a lasting impression. Our work spans event stationery, promotional flyers, social media templates, and branded posters — all crafted with attention to detail, colour harmony, and your audience in mind.',
         },
       ],
     },

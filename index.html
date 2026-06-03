@@ -2,6 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Inline theme init: apply saved theme before first paint to avoid flash -->
+    <script>
+      (function() {
+        try {
+          var t = localStorage.getItem('theme') || 'dark';
+          if (t === 'auto') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', t);
+          var accent = localStorage.getItem('accent-color');
+          if (accent && accent !== '#6366f1' && accent !== '#8b5cf6') {
+            document.documentElement.style.setProperty('--accent', accent);
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <link rel="preload" as="image" href="/bg.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     

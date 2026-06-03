@@ -120,18 +120,13 @@ export default function ServiceCards() {
           viewport={{ once: true }} transition={{ duration: 0.6 }}
           style={{ textAlign: 'center', marginBottom: '3rem' }}
         >
-          <span style={{
-            fontSize: '0.78rem', color: 'var(--accent)', letterSpacing: '0.12em',
-            textTransform: 'uppercase', fontWeight: 600, display: 'block', marginBottom: '0.75rem',
-          }}>
-            What We Do
-          </span>
           <h2 style={{
             fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 700,
             letterSpacing: '-0.03em', color: 'var(--text-primary)', marginBottom: '0.75rem',
           }}>
             Our Services
           </h2>
+
           <p style={{
             color: 'var(--text-secondary)', fontSize: '1rem',
             maxWidth: '520px', margin: '0 auto', lineHeight: 1.7,

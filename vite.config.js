@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import compression from 'vite-plugin-compression'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -10,7 +11,7 @@ export default defineConfig({
       registerType: 'autoUpdate',
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webp}'],
-        maximumFileSizeToCacheInBytes: 2 * 1024 * 1024, // 2MB
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5MB — covers large design assets
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -61,24 +62,22 @@ export default defineConfig({
           }
         ]
       }
-    })
+    }),
+    compression({ algorithm: 'brotliCompress', ext: '.br' }),
+    compression({ algorithm: 'gzip', ext: '.gz' }),
   ],
   build: {
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
-        manualChunks: (id) => {
-          if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom')) {
-              return 'vendor'
-            }
-            if (id.includes('framer-motion')) {
-              return 'animations'
-            }
-            if (id.includes('lucide-react')) {
-              return 'icons'
-            }
-            return 'vendor'
-          }
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (id.includes('framer-motion'))  return 'framer'
+          if (id.includes('lucide-react'))   return 'icons'
+          if (id.includes('react-dom'))      return 'react-dom'
+          if (id.includes('react-router'))   return 'router'
+          if (id.includes('react'))          return 'react'
+          return 'vendor'
         }
       }
     }

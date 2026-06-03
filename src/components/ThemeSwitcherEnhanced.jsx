@@ -15,19 +15,22 @@ const languages = [
 ]
 
 const accentColors = [
-  { name: 'Indigo', value: '#6366f1' },
-  { name: 'Purple', value: '#8b5cf6' },
+  { name: 'Teal', value: '#00b4cc' },
   { name: 'Blue', value: '#3b82f6' },
   { name: 'Emerald', value: '#10b981' },
   { name: 'Orange', value: '#f59e0b' },
-  { name: 'Rose', value: '#f43f5e' }
+  { name: 'Rose', value: '#f43f5e' },
+  { name: 'Purple', value: '#8b5cf6' },
 ]
 
 export default function ThemeSwitcherEnhanced() {
   const { theme, language, setLanguage } = useAppStore()
   const [isOpen, setIsOpen] = useState(false)
-  const [currentTheme, setCurrentTheme] = useState(theme)
-  const [accentColor, setAccentColor] = useState('#6366f1')
+  // Restore saved theme immediately — fallback to 'dark'
+  const [currentTheme, setCurrentTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark'
+  })
+  const [accentColor, setAccentColor] = useState('#00b4cc')
   const [autoTheme, setAutoTheme] = useState('dark')
 
   // Auto theme detection
@@ -55,11 +58,16 @@ export default function ThemeSwitcherEnhanced() {
     localStorage.setItem('accent-color', accentColor)
   }, [accentColor])
 
-  // Load saved accent color
+  // Load saved accent color — default to site teal if nothing saved or if old purple is saved
   useEffect(() => {
     const savedAccent = localStorage.getItem('accent-color')
-    if (savedAccent) {
+    const LEGACY_PURPLES = ['#6366f1', '#8b5cf6']
+    if (savedAccent && !LEGACY_PURPLES.includes(savedAccent)) {
       setAccentColor(savedAccent)
+    } else {
+      // Clear legacy purple, use site default teal
+      localStorage.setItem('accent-color', '#00b4cc')
+      setAccentColor('#00b4cc')
     }
   }, [])
 
@@ -340,9 +348,9 @@ export default function ThemeSwitcherEnhanced() {
                 <motion.button
                   onClick={() => {
                     setCurrentTheme('dark')
-                    setAccentColor('#6366f1')
+                    setAccentColor('#00b4cc')
                     localStorage.setItem('theme', 'dark')
-                    localStorage.setItem('accent-color', '#6366f1')
+                    localStorage.setItem('accent-color', '#00b4cc')
                   }}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}

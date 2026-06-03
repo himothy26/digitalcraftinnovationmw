@@ -52,7 +52,7 @@ export default function TestimonialsSection() {
             textTransform: 'uppercase', fontWeight: 700,
             display: 'block', marginBottom: '1rem',
           }}>
-            What clients say
+            
           </span>
           <h2 style={{
             fontSize: 'clamp(2rem, 5vw, 3.2rem)', fontWeight: 800,
