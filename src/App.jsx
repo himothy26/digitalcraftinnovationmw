@@ -27,7 +27,7 @@ export default function App() {
         <WhatsAppButton />
         <BackgroundLayer />
         <Navbar />
-        <main id="main-content" style={{ paddingTop: '64px' }}>
+        <main id="main-content">
           <Suspense fallback={<LoadingSpinner />}>
             <Routes>
               <Route path="/"          element={<HomePage />}      />

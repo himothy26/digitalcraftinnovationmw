@@ -17,6 +17,7 @@ export default function Hero() {
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
+        isolation: 'isolate',
       }}
     >
       {/* Image background */}
@@ -24,7 +25,7 @@ export default function Hero() {
         aria-hidden="true"
         style={{
           position: 'absolute', inset: 0,
-          backgroundImage: "url('/hero-bg.jpg'), url('/bg.jpg')",
+          backgroundImage: "url('/hero-bg.jpg')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
